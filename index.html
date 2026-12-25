@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Lawal | Data Analyst Portfolio</title>
+<meta name="description" content="Ahmed Lawal's professional Data Analytics and Business Intelligence portfolio.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#0b1120;
+  --panel:#111b2d;
+  --border:#26344a;
+  --text:#edf3fc;
+  --muted:#a0aec2;
+  --blue:#60a5fa;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth;scroll-padding-top:90px}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:"DM Sans",sans-serif;
+  line-height:1.7;
+}
+a {color:inherit;text-decoration:none}
+.container {width:min(1100px,90%);margin:auto}
+header {
+  position:sticky;top:0;z-index:10;
+  background:#0b1120ed;
+  border-bottom:1px solid var(--border);
+}
+nav {
+  min-height:75px;
+  display:flex;align-items:center;
+  justify-content:space-between;
+}
+.logo {font:800 22px Manrope}
+.logo span {color:var(--blue)}
+.nav-links {display:flex;gap:25px;list-style:none}
+.nav-links a {font-size:13px;color:var(--muted)}
+.nav-links a:hover {color:var(--blue)}
+.menu {display:none;background:none;border:0;color:white;font-size:25px}
+.hero {padding:115px 0 90px}
+.label {
+  color:var(--blue);font-size:12px;
+  letter-spacing:2px;text-transform:uppercase;
+  font-weight:700;margin-bottom:20px;
+}
+h1,h2,h3 {font-family:Manrope;line-height:1.25}
+h1 {font-size:clamp(40px,6vw,68px);max-width:850px;letter-spacing:-2px}
+h1 span {color:var(--blue)}
+.intro {
+  max-width:650px;color:var(--muted);
+  font-size:17px;margin:25px 0 30px;
+}
+.actions {display:flex;gap:12px;flex-wrap:wrap}
+.btn {
+  display:inline-block;padding:12px 21px;
+  border-radius:6px;font-weight:700;font-size:14px;
+}
+.primary {background:var(--blue);color:#081326}
+.secondary {border:1px solid var(--border)}
+.btn:hover {opacity:.8}
+.hero-info {
+  display:flex;gap:40px;flex-wrap:wrap;
+  margin-top:65px;padding-top:25px;
+  border-top:1px solid var(--border);
+}
+.hero-info small {display:block;color:var(--muted)}
+section {padding:85px 0}
+.alt {background:#0e1728;border-block:1px solid #1b2a40}
+.heading {font-size:clamp(29px,4vw,42px);margin-bottom:18px}
+.description {color:var(--muted);max-width:650px;margin-bottom:35px}
+.about-grid {
+  display:grid;grid-template-columns:1.3fr .7fr;
+  gap:45px;
+}
+.about-grid p {color:var(--muted);margin-bottom:17px}
+.panel,.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;padding:25px;
+}
+.panel h3 {margin-bottom:18px}
+.panel li {color:var(--muted);margin:12px 0;list-style:none}
+.projects {
+  display:grid;grid-template-columns:repeat(2,1fr);gap:20px;
+}
+.card {transition:.2s}
+.card:hover {border-color:var(--blue);transform:translateY(-4px)}
+.number {color:#6382aa;font:800 25px Manrope}
+.category {
+  float:right;color:var(--blue);
+  font-size:10px;letter-spacing:1px;
+}
+.card h3 {font-size:20px;margin:20px 0 12px}
+.card p {font-size:13px;color:var(--muted);margin-bottom:18px}
+.result {border-left:2px solid var(--blue);padding-left:12px;font-size:12px;margin-bottom:20px}
+.tags {display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+.tag {
+  font-size:11px;color:#c0cde0;
+  padding:5px 9px;border:1px solid var(--border);
+  border-radius:5px;
+}
+.project-link {color:var(--blue);font-size:13px;font-weight:700}
+.skills,.services {
+  display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.skills .card h3,.services .card h3 {font-size:16px;margin:0 0 10px}
+.skills .card p,.services .card p {font-size:12px;color:var(--muted)}
+.services {grid-template-columns:repeat(3,1fr)}
+.contact {text-align:center}
+.contact .description {margin:20px auto 30px}
+footer {
+  padding:25px 0;border-top:1px solid var(--border);
+  color:var(--muted);font-size:12px;text-align:center;
+}
+@media(max-width:750px) {
+  .about-grid {grid-template-columns:1fr}
+  .skills {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px) {
+  .menu {display:block}
+  .nav-links {
+    display:none;position:absolute;top:75px;left:0;
+    background:#111b2d;width:100%;padding:25px;
+    flex-direction:column;
+  }
+  .nav-links.open {display:flex}
+  .projects,.services {grid-template-columns:1fr}
+  .hero {padding:80px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+<nav>
+<a href="#home" class="logo">AHMED<span>.</span></a>
+<button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+<ul class="nav-links" id="links">
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#work">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container">
+<div class="label">Data Analytics | Business Intelligence</div>
+<h1>Turning complex data into <span>meaningful business decisions.</span></h1>
+<p class="intro">
+I'm Ahmed Lawal, a Data Analyst focused on transforming raw data into actionable insights through business intelligence, data visualisation, SQL and predictive analytics.
+</p>
+<div class="actions">
+<a href="#work" class="btn primary">Explore My Projects ↗</a>
+<a href="mailto:a.lawal95@outlook.com" class="btn secondary">Get In Touch</a>
+</div>
+<div class="hero-info">
+<div><strong>Business Intelligence</strong><small>Dashboards & Reporting</small></div>
+<div><strong>Predictive Analytics</strong><small>Forecasting & Trends</small></div>
+<div><strong>Data Management</strong><small>SQL & Data Validation</small></div>
+</div>
+</div>
+</section>
+
+<section class="alt" id="about">
+<div class="container about-grid">
+<div>
+<div class="label">01 / About Me</div>
+<h2 class="heading">Data with purpose. Insights with impact.</h2>
+<p>I am a data analyst interested in helping organisations understand performance, identify trends and make evidence-based decisions.</p>
+<p>My project experience includes building Power BI dashboards, developing sales forecasting models and creating SQL-based reporting solutions.</p>
+<p>I enjoy working across the analytical process, from understanding business requirements and validating data to producing meaningful reports.</p>
+</div>
+<div class="panel">
+<h3>My Analytical Approach</h3>
+<ul>
+<li>↗ Understand business objectives</li>
+<li>⌕ Investigate and validate data</li>
+<li>▥ Visualise meaningful insights</li>
+<li>✓ Support better decisions</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="work">
+<div class="container">
+<div class="label">02 / Selected Work</div>
+<h2 class="heading">Projects & Case Studies</h2>
+<p class="description">A selection of analytical projects demonstrating my experience in business intelligence, forecasting and reporting.</p>
+
+<div class="projects">
+
+<article class="card">
+<span class="number">01</span><span class="category">BUSINESS INTELLIGENCE</span>
+<h3>Power BI Product Performance Dashboard</h3>
+<p>Developed a product-focused reporting solution to monitor the performance of the top 120 products, including product ranking, historical tracking and category analysis.</p>
+<div class="result">Business focus: improving product performance visibility and monthly reporting.</div>
+<div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Visualisation</span></div>
+<a class="project-link" href="https://github.com/AhmedLawal1/data-analyst-portfolio" target="_blank" rel="noopener">Explore Project ↗</a>
+</article>
+
+<article class="card">
+<span class="number">02</span><span class="category">PREDICTIVE ANALYTICS</span>
+<h3>Sales Forecasting & Prediction Model</h3>
+<p>Developed a sales prediction model to identify trends, seasonality and potential changes in future sales, using statistical testing and forecasting techniques.</p>
+<div class="result">Business impact: identified a significant decline in expected sales and presented findings to the board.</div>
+<div class="tags"><span class="tag">Python</span><span class="tag">Forecasting</span><span class="tag">Statistics</span></div>
+<a class="project-link" href="https://github.com/AhmedLawal1/data-analyst-portfolio" target="_blank" rel="noopener">Explore Project ↗</a>
+</article>
+
+<article class="card">
+<span class="number">03</span><span class="category">DATA REPORTING</span>
+<h3>SQL Server Sales Reporting</h3>
+<p>Created a sales reporting solution using data extracted from a business database, working with stakeholders to understand data structures and validate source tables.</p>
+<div class="result">Business focus: improving reporting reliability and data accuracy.</div>
+<div class="tags"><span class="tag">SQL Server</span><span class="tag">SSMS</span><span class="tag">Data Validation</span></div>
+<a class="project-link" href="https://github.com/AhmedLawal1/data-analyst-portfolio" target="_blank" rel="noopener">Explore Project ↗</a>
+</article>
+
+<article class="card">
+<span class="number">04</span><span class="category">CONTINUOUS LEARNING</span>
+<h3>More Analytics Projects</h3>
+<p>Continuously developing practical analytical projects involving data exploration, business intelligence, visualisation and predictive modelling.</p>
+<div class="result">Focus: developing practical solutions to real business questions.</div>
+<div class="tags"><span class="tag">Analytics</span><span class="tag">Reporting</span><span class="tag">Data</span></div>
+<a class="project-link" href="https://github.com/AhmedLawal1/data-analyst-portfolio" target="_blank" rel="noopener">Visit GitHub ↗</a>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="alt" id="skills">
+<div class="container">
+<div class="label">03 / Technical Expertise</div>
+<h2 class="heading">Tools & Capabilities</h2>
+<p class="description">My analytical tools and areas of focus.</p>
+<div class="skills">
+<div class="card"><h3>Power BI</h3><p>Dashboards, DAX and reporting.</p></div>
+<div class="card"><h3>SQL Server</h3><p>Data extraction and querying.</p></div>
+<div class="card"><h3>Python</h3><p>Data analysis and modelling.</p></div>
+<div class="card"><h3>Excel</h3><p>Analysis and reporting.</p></div>
+<div class="card"><h3>Forecasting</h3><p>Time-series and trends.</p></div>
+<div class="card"><h3>Visualisation</h3><p>Communicating insights.</p></div>
+<div class="card"><h3>Business Analysis</h3><p>Stakeholder requirements.</p></div>
+<div class="card"><h3>Data Quality</h3><p>Validation and accuracy.</p></div>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="container">
+<div class="label">04 / Working Together</div>
+<h2 class="heading">How I Can Add Value</h2>
+<p class="description">Interested in employment opportunities and freelance analytical projects.</p>
+<div class="services">
+<div class="card"><h3>Dashboard Development</h3><p>Interactive Power BI reporting to monitor business performance and KPIs.</p></div>
+<div class="card"><h3>Data Analysis</h3><p>Exploring data to identify patterns, trends and opportunities.</p></div>
+<div class="card"><h3>Reporting & Forecasting</h3><p>Supporting business planning with reporting and predictive modelling.</p></div>
+</div>
+</div>
+</section>
+
+<section class="alt contact" id="contact">
+<div class="container">
+<div class="label">05 / Contact</div>
+<h2 class="heading">Let's turn data into opportunity.</h2>
+<p class="description">Interested in working together? I'd be happy to connect about employment, freelance projects and collaborations.</p>
+<div class="actions" style="justify-content:center">
+<a class="btn primary" href="mailto:a.lawal95@outlook.com">Email Me ↗</a>
+<a class="btn secondary" href="https://www.linkedin.com/in/ahmed-lawal-al/" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a class="btn secondary" href="https://github.com/AhmedLawal1" target="_blank" rel="noopener">GitHub ↗</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+© <span id="year"></span> Ahmed Lawal. All rights reserved.
+</div>
+</footer>
+
+<script>
+const menu = document.getElementById("menu");
+const links = document.getElementById("links");
+
+menu.addEventListener("click", () => {
+  const open = links.classList.toggle("open");
+  menu.setAttribute("aria-expanded", String(open));
+  menu.textContent = open ? "×" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    links.classList.remove("open");
+    menu.setAttribute("aria-expanded", "false");
+    menu.textContent = "☰";
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
